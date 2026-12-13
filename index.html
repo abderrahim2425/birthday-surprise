@@ -1,0 +1,2772 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>عيد ميلاد سعيد يا إيمان</title>
+  <meta name="description" content="فيلم تفاعلي رومانسي لعيد ميلاد إيمان بتصميم سينمائي ورسوم متحركة." />
+  <meta property="og:title" content="عيد ميلاد سعيد يا إيمان" />
+  <meta property="og:description" content="فيلم تفاعلي رومانسي لعيد ميلاد إيمان بتصميم سينمائي ورسوم متحركة." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    /* ==========================================================================
+       1. المتغيرات الأساسية وإعدادات الخطوط والألوان الفاخرة
+       ========================================================================== */
+    :root {
+      --bg-noir: #050307;
+      --bg-velvet: #150819;
+      --bg-royal: #250b29;
+      --rose-blush: #ffd6e7;
+      --rose-petal: #ff8fb8;
+      --rose-deep: #d6336c;
+      --crimson-wax: #a6112b;
+      --gold-champagne: #f6d38b;
+      --gold-warm: #e6b15c;
+      --ivory-ink: #fff8f4;
+      --parchment-bg: #fdf6ea;
+      --parchment-ink: #441622;
+      --glass-surface: rgba(255, 245, 248, 0.08);
+      --glass-border: rgba(246, 211, 139, 0.28);
+
+      --font-display: "Amiri", "Traditional Arabic", "Sakkal Majalla", "Geeza Pro", "Arabic Typesetting", Georgia, serif;
+      --font-ui: "Geeza Pro", "Tahoma", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-handwriting: "Sakkal Majalla", "Traditional Arabic", "Amiri", "Geeza Pro", cursive, serif;
+
+      --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      min-height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-noir);
+      color: var(--ivory-ink);
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ==========================================================================
+       2. الطبقات السينمائية الرئيسية (المسرح، الكانفس، الجسيمات، زر الصوت)
+       ========================================================================== */
+    .cinema-stage {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    /* طبقة الألعاب النارية (Canvas) */
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* طبقة القلوب والورود والكونفيتي */
+    #particlesLayer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 45;
+    }
+
+    /* تأثير سينمائي خفيف لحواف الشاشة (Vignette) */
+    .cinema-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      background: radial-gradient(circle at center, transparent 58%, rgba(5, 2, 8, 0.45) 100%);
+    }
+
+    /* زر التحكم بالصوت والموسيقى في الزاوية العلوية */
+    .audio-control {
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top));
+      left: max(16px, env(safe-area-inset-left));
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 7, 19, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--ivory-ink);
+      font-family: var(--font-ui);
+      font-size: 0.875rem;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.25s var(--ease-cinema), background-color 0.25s ease, border-color 0.25s ease, opacity 0.4s ease;
+    }
+
+    .audio-control:hover {
+      background: rgba(35, 14, 42, 0.78);
+      border-color: rgba(246, 211, 139, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .audio-control:focus-visible {
+      outline: 2px solid var(--gold-champagne);
+      outline-offset: 3px;
+    }
+
+    .audio-control svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       3. تنسيق المشاهد والانتقالات السينمائية بين المشاهد
+       ========================================================================== */
+    .scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(16px, 4vw, 48px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(1.03);
+      transition:
+        opacity 1.15s var(--ease-cinema),
+        transform 1.25s var(--ease-cinema),
+        visibility 1.15s linear;
+      z-index: 10;
+    }
+
+    .scene.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: scale(1);
+      z-index: 20;
+    }
+
+    .scene.is-exiting {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(0.97);
+      z-index: 15;
+    }
+
+    /* زر التفاعل الفاخر الموحد */
+    .luxury-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 211, 139, 0.65);
+      background: linear-gradient(135deg, rgba(166, 17, 43, 0.88), rgba(214, 51, 108, 0.88));
+      color: var(--ivory-ink);
+      font-family: var(--font-display);
+      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow:
+        0 10px 30px rgba(166, 17, 43, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.25s var(--ease-cinema), box-shadow 0.25s var(--ease-cinema), filter 0.25s ease, opacity 0.5s ease;
+    }
+
+    .luxury-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow:
+        0 14px 36px rgba(214, 51, 108, 0.52),
+        0 0 22px rgba(246, 211, 139, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      filter: brightness(1.06);
+    }
+
+    .luxury-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .luxury-btn:focus-visible {
+      outline: 2px solid var(--gold-champagne);
+      outline-offset: 4px;
+    }
+
+    .luxury-btn.is-hidden-action {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+    }
+
+    .luxury-btn.is-visible-action {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       4. المشهد الأول: شاشة سوداء + عبارة بكتابة تدريجية
+       ========================================================================== */
+    .scene-1 {
+      background: radial-gradient(circle at center, #0e0611 0%, #050307 70%);
+    }
+
+    .intro-quote-wrap {
+      max-width: min(760px, 92vw);
+      text-align: center;
+      padding: 24px;
+    }
+
+    .intro-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 4.4vw, 2.75rem);
+      line-height: 1.7;
+      color: var(--ivory-ink);
+      text-shadow: 0 0 28px rgba(255, 143, 184, 0.35);
+      min-height: 2.2em;
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      margin-right: 4px;
+      vertical-align: -0.14em;
+      background-color: var(--rose-petal);
+      animation: cursorBlink 0.85s steps(2, start) infinite;
+    }
+
+    .typing-cursor.is-done {
+      opacity: 0;
+      animation: none;
+    }
+
+    .tap-sound-hint {
+      margin-top: 26px;
+      font-size: 0.9rem;
+      color: rgba(255, 214, 231, 0.62);
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .tap-sound-hint.is-shown {
+      opacity: 1;
+    }
+
+    @keyframes cursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* ==========================================================================
+       5. المشهد الثاني: خلفية وردية مع غيوم ونجوم + رسم Stick Figures
+       ========================================================================== */
+    .scene-2 {
+      background: linear-gradient(180deg, #ffdfec 0%, #ffb6d3 48%, #ff8cb7 100%);
+      color: #4b152b;
+    }
+
+    .sky-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .twinkle-star {
+      position: absolute;
+      background: #fff9e6;
+      clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+      animation: starTwinkle var(--dur, 3s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+      opacity: 0.75;
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% { transform: scale(0.7) rotate(0deg); opacity: 0.35; }
+      50% { transform: scale(1.2) rotate(18deg); opacity: 1; }
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.84);
+      border-radius: 999px;
+      filter: drop-shadow(0 8px 18px rgba(214, 51, 108, 0.14));
+      animation: cloudDrift var(--cdur, 32s) linear infinite;
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: "";
+      position: absolute;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    .cloud::before {
+      width: 52%;
+      height: 135%;
+      top: -58%;
+      left: 16%;
+    }
+
+    .cloud::after {
+      width: 42%;
+      height: 112%;
+      top: -42%;
+      right: 16%;
+    }
+
+    @keyframes cloudDrift {
+      0% { transform: translateX(-18vw); }
+      50% { transform: translateX(14vw); }
+      100% { transform: translateX(-18vw); }
+    }
+
+    .stick-stage-card {
+      position: relative;
+      z-index: 2;
+      width: min(720px, 95vw);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .stick-svg-scene2 {
+      width: 100%;
+      max-width: 660px;
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 16px 26px rgba(130, 26, 68, 0.14));
+    }
+
+    /* نبض القلب بين عبدالرحيم وإيمان */
+    .beating-heart-group {
+      transform-origin: 260px 145px;
+      animation: heartBeat 1.25s ease-in-out infinite;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      18% { transform: scale(1.22); }
+      34% { transform: scale(0.96); }
+      52% { transform: scale(1.16); }
+      72% { transform: scale(1); }
+    }
+
+    .scene2-caption {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 3.2vw, 1.85rem);
+      color: #5e1735;
+      text-align: center;
+      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.65);
+    }
+
+    /* ==========================================================================
+       6. المشهد الثالث: العد التنازلي حتى 22 ديسمبر 2026 الساعة 00:00:00
+       ========================================================================== */
+    .scene-3 {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(214, 51, 108, 0.22), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(246, 211, 139, 0.15), transparent 48%),
+        linear-gradient(160deg, #0e0615 0%, #1e0a25 52%, #110516 100%);
+    }
+
+    .countdown-shell {
+      position: relative;
+      z-index: 2;
+      width: min(820px, 94vw);
+      padding: clamp(24px, 4.5vw, 48px);
+      border-radius: 28px;
+      background: rgba(255, 245, 250, 0.05);
+      border: 1px solid rgba(246, 211, 139, 0.25);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      text-align: center;
+      transition: opacity 1s var(--ease-cinema), transform 1s var(--ease-cinema);
+    }
+
+    .countdown-shell.is-fading-out {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+
+    .countdown-eyebrow {
+      font-size: clamp(0.9rem, 2vw, 1.05rem);
+      color: var(--gold-champagne);
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    .countdown-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3.8vw, 2.45rem);
+      color: var(--ivory-ink);
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+
+    .countdown-target-date {
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      color: rgba(255, 214, 231, 0.78);
+      margin-bottom: clamp(22px, 4vw, 36px);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(10px, 2.2vw, 20px);
+      direction: rtl;
+    }
+
+    .time-unit-box {
+      padding: clamp(14px, 2.6vw, 24px) 8px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 182, 211, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .time-value {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: clamp(2rem, 5.8vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--gold-champagne);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-shadow: 0 0 24px rgba(246, 211, 139, 0.3);
+    }
+
+    .time-label {
+      display: block;
+      margin-top: 8px;
+      font-family: var(--font-display);
+      font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+      color: var(--rose-blush);
+    }
+
+    .countdown-lock-note {
+      margin-top: clamp(20px, 3.5vw, 30px);
+      font-size: clamp(0.88rem, 2vw, 1rem);
+      color: rgba(255, 248, 244, 0.72);
+    }
+
+    /* ==========================================================================
+       7. المشهد الرابع: عبارة "لقد حان وقت المفاجأة 🎉"
+       ========================================================================== */
+    .scene-4 {
+      background:
+        radial-gradient(circle at center, rgba(214, 51, 108, 0.32) 0%, rgba(21, 8, 25, 0.96) 65%);
+    }
+
+    .surprise-time-text {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 6vw, 4rem);
+      text-align: center;
+      color: var(--ivory-ink);
+      text-shadow:
+        0 0 32px rgba(246, 211, 139, 0.55),
+        0 6px 24px rgba(0, 0, 0, 0.55);
+      animation: surprisePop 1.2s var(--ease-bounce) forwards;
+    }
+
+    @keyframes surprisePop {
+      0% { opacity: 0; transform: scale(0.82) translateY(20px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* ==========================================================================
+       8. المشهد الخامس: نافذة كلمة المرور الأنيقة
+       ========================================================================== */
+    .scene-5 {
+      background:
+        radial-gradient(circle at 50% 25%, rgba(166, 17, 43, 0.25), transparent 52%),
+        linear-gradient(160deg, #100514 0%, #220b24 55%, #0c0410 100%);
+    }
+
+    .password-card {
+      width: min(460px, 92vw);
+      padding: clamp(26px, 5vw, 42px);
+      border-radius: 26px;
+      background: rgba(255, 246, 249, 0.07);
+      border: 1px solid rgba(246, 211, 139, 0.34);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+      text-align: center;
+    }
+
+    .password-card.is-shaking {
+      animation: gentleShake 0.48s ease-in-out;
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(9px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .password-heart-badge {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(214, 51, 108, 0.28), rgba(246, 211, 139, 0.2));
+      border: 1px solid rgba(246, 211, 139, 0.42);
+      color: var(--rose-petal);
+    }
+
+    .password-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3.6vw, 2rem);
+      color: var(--ivory-ink);
+      margin-bottom: 8px;
+    }
+
+    .password-subtitle {
+      font-size: 0.96rem;
+      color: rgba(255, 214, 231, 0.78);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .password-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .password-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-input {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 48px 12px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 182, 211, 0.34);
+      background: rgba(10, 4, 14, 0.55);
+      color: var(--ivory-ink);
+      font-family: var(--font-ui);
+      font-size: 1.2rem;
+      text-align: center;
+      letter-spacing: 0.24em;
+      direction: ltr;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .password-input:focus {
+      outline: none;
+      border-color: var(--gold-champagne);
+      box-shadow: 0 0 0 3px rgba(246, 211, 139, 0.22);
+    }
+
+    .toggle-pass-btn {
+      position: absolute;
+      right: 8px;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: rgba(255, 214, 231, 0.75);
+      cursor: pointer;
+    }
+
+    .toggle-pass-btn:hover {
+      color: var(--gold-champagne);
+    }
+
+    .password-error {
+      min-height: 1.5em;
+      font-size: 0.94rem;
+      color: #ff9cb8;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .password-error.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       9. المشهد السادس: صندوق هدية ثلاثي الأبعاد + ضوء ذهبي + احتفال
+       ========================================================================== */
+    .scene-6 {
+      background:
+        radial-gradient(circle at center, #2d0e2a 0%, #120516 70%);
+    }
+
+    .gift-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    /* هالة الضوء الذهبي المنبثقة عند فتح الصندوق */
+    .golden-burst {
+      position: absolute;
+      top: 42%;
+      left: 50%;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0.1);
+      opacity: 0;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(255, 245, 196, 1) 0%, rgba(246, 211, 139, 0.85) 28%, rgba(246, 211, 139, 0) 72%);
+      transition: transform 1.2s var(--ease-cinema), opacity 1s ease;
+      z-index: 1;
+    }
+
+    .golden-rays {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      width: min(520px, 95vw);
+      height: min(520px, 95vw);
+      transform: translate(-50%, -50%) scale(0.2);
+      opacity: 0;
+      pointer-events: none;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg 16deg,
+        rgba(246, 211, 139, 0.35) 24deg,
+        transparent 32deg 60deg,
+        rgba(255, 236, 179, 0.3) 72deg,
+        transparent 84deg 112deg,
+        rgba(246, 211, 139, 0.35) 124deg,
+        transparent 136deg 168deg,
+        rgba(255, 236, 179, 0.32) 182deg,
+        transparent 194deg 230deg,
+        rgba(246, 211, 139, 0.34) 245deg,
+        transparent 258deg 296deg,
+        rgba(255, 236, 179, 0.32) 310deg,
+        transparent 324deg 360deg
+      );
+      mask-image: radial-gradient(circle, black 12%, transparent 68%);
+      -webkit-mask-image: radial-gradient(circle, black 12%, transparent 68%);
+      transition: transform 1.4s var(--ease-cinema), opacity 1.1s ease;
+      z-index: 1;
+    }
+
+    .gift-stage.is-opened .golden-burst {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(13);
+    }
+
+    .gift-stage.is-opened .golden-rays {
+      opacity: 0.95;
+      transform: translate(-50%, -50%) scale(1.1);
+      animation: raysSpin 16s linear infinite;
+    }
+
+    @keyframes raysSpin {
+      from { transform: translate(-50%, -50%) scale(1.1) rotate(0deg); }
+      to { transform: translate(-50%, -50%) scale(1.1) rotate(360deg); }
+    }
+
+    /* حاوية الصندوق ثلاثي الأبعاد */
+    .gift-3d-wrapper {
+      position: relative;
+      z-index: 3;
+      width: clamp(160px, 36vw, 210px);
+      height: clamp(160px, 36vw, 210px);
+      perspective: 900px;
+      cursor: pointer;
+      touch-action: manipulation;
+      background: transparent;
+      border: none;
+    }
+
+    .gift-3d-wrapper:focus-visible {
+      outline: 2px solid var(--gold-champagne);
+      outline-offset: 12px;
+      border-radius: 16px;
+    }
+
+    .gift-3d-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transform: rotateX(-16deg) rotateY(-28deg);
+      animation: giftWobble 2.2s ease-in-out infinite;
+      transition: transform 0.9s var(--ease-cinema);
+    }
+
+    .gift-stage.is-opened .gift-3d-box {
+      animation: none;
+      transform: rotateX(-20deg) rotateY(-24deg) translateY(14px);
+    }
+
+    @keyframes giftWobble {
+      0%, 100% { transform: rotateX(-16deg) rotateY(-28deg) rotateZ(0deg) translateY(0); }
+      20% { transform: rotateX(-16deg) rotateY(-26deg) rotateZ(-2.5deg) translateY(-4px); }
+      40% { transform: rotateX(-16deg) rotateY(-30deg) rotateZ(2.5deg) translateY(-2px); }
+      60% { transform: rotateX(-16deg) rotateY(-27deg) rotateZ(-1.6deg) translateY(-3px); }
+      80% { transform: rotateX(-16deg) rotateY(-29deg) rotateZ(1.4deg) translateY(0); }
+    }
+
+    /* أوجه جسم الصندوق */
+    .gift-body {
+      position: absolute;
+      inset: 22% 10% 6% 10%;
+      transform-style: preserve-3d;
+    }
+
+    .gift-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 6px;
+      background: linear-gradient(155deg, #d81b48 0%, #8c0d29 100%);
+      border: 1px solid rgba(255, 214, 224, 0.22);
+      box-shadow: inset 0 0 24px rgba(45, 0, 12, 0.45);
+    }
+
+    /* شريط ذهبي على الأوجه */
+    .gift-face::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 20%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #e5b254, #fff0ba, #d89b38);
+    }
+
+    .gift-face--front  { transform: translateZ(calc(clamp(128px, 28.8vw, 168px) / 2)); }
+    .gift-face--back   { transform: rotateY(180deg) translateZ(calc(clamp(128px, 28.8vw, 168px) / 2)); }
+    .gift-face--right  { transform: rotateY(90deg) translateZ(calc(clamp(128px, 28.8vw, 168px) / 2)); }
+    .gift-face--left   { transform: rotateY(-90deg) translateZ(calc(clamp(128px, 28.8vw, 168px) / 2)); }
+    .gift-face--bottom {
+      height: clamp(128px, 28.8vw, 168px);
+      top: 50%;
+      transform: translateY(-50%) rotateX(-90deg) translateZ(calc(clamp(115px, 26vw, 151px) / 2));
+      background: #420413;
+      box-shadow: 0 26px 46px rgba(0, 0, 0, 0.72);
+    }
+
+    /* توهج داخلي عند فتح الصندوق */
+    .gift-inner-glow {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: clamp(128px, 28.8vw, 168px);
+      top: 50%;
+      transform: translateY(-50%) rotateX(90deg) translateZ(calc(clamp(115px, 26vw, 151px) / 2));
+      background: radial-gradient(circle, #fffbe2 0%, #f6d38b 55%, #8c0d29 100%);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .gift-stage.is-opened .gift-inner-glow {
+      opacity: 1;
+    }
+
+    /* غطاء الصندوق المتحرك */
+    .gift-lid {
+      position: absolute;
+      top: 12%;
+      left: 6%;
+      right: 6%;
+      height: 24%;
+      transform-style: preserve-3d;
+      transform-origin: center top;
+      transition: transform 1.05s var(--ease-bounce);
+    }
+
+    .gift-stage.is-opened .gift-lid {
+      transform: translateY(-48px) translateZ(-36px) rotateX(118deg);
+    }
+
+    .lid-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 6px;
+      background: linear-gradient(145deg, #ea2b58 0%, #a51133 100%);
+      border: 1px solid rgba(255, 224, 232, 0.28);
+    }
+
+    .lid-face--front { transform: translateZ(calc(clamp(140px, 31.6vw, 184px) / 2)); }
+    .lid-face--back  { transform: rotateY(180deg) translateZ(calc(clamp(140px, 31.6vw, 184px) / 2)); }
+    .lid-face--right { transform: rotateY(90deg) translateZ(calc(clamp(140px, 31.6vw, 184px) / 2)); }
+    .lid-face--left  { transform: rotateY(-90deg) translateZ(calc(clamp(140px, 31.6vw, 184px) / 2)); }
+
+    .lid-face--top {
+      height: clamp(140px, 31.6vw, 184px);
+      top: 50%;
+      transform: translateY(-50%) rotateX(90deg) translateZ(calc(clamp(38px, 8.6vw, 50px) / 2));
+      background: linear-gradient(135deg, #f13965, #b41237);
+    }
+
+    .lid-face--top::before,
+    .lid-face--top::after {
+      content: "";
+      position: absolute;
+      background: linear-gradient(90deg, #e5b254, #fff0ba, #d89b38);
+    }
+
+    .lid-face--top::before {
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 18%;
+      transform: translateX(-50%);
+    }
+
+    .lid-face--top::after {
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 18%;
+      transform: translateY(-50%);
+    }
+
+    /* فيونكة الصندوق الذهبية */
+    .gift-bow {
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      transform: translateX(-50%) translateZ(0);
+      width: 66px;
+      height: 30px;
+      transform-style: preserve-3d;
+    }
+
+    .bow-loop {
+      position: absolute;
+      width: 30px;
+      height: 24px;
+      border: 5px solid #f7d68d;
+      border-radius: 50% 50% 0 50%;
+      background: rgba(246, 211, 139, 0.25);
+    }
+
+    .bow-loop--left {
+      left: 2px;
+      transform: rotate(-22deg);
+    }
+
+    .bow-loop--right {
+      right: 2px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(22deg);
+    }
+
+    .gift-prompt {
+      position: relative;
+      z-index: 3;
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 3.4vw, 2rem);
+      color: var(--gold-champagne);
+      text-align: center;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+      transition: opacity 0.5s ease;
+    }
+
+    /* ==========================================================================
+       10. المشهد السابع: ظرف أحمر عليه قلب + رسالة تخرج وتكتب تدريجياً
+       ========================================================================== */
+    .scene-7 {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(166, 17, 43, 0.24), transparent 55%),
+        linear-gradient(170deg, #120616 0%, #260b25 58%, #100412 100%);
+    }
+
+    .envelope-stage {
+      position: relative;
+      z-index: 5;
+      width: min(560px, 92vw);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .envelope-container {
+      position: relative;
+      width: min(440px, 90vw);
+      height: clamp(230px, 44vw, 280px);
+      perspective: 1100px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 1.1s var(--ease-cinema), margin-top 1.1s var(--ease-cinema);
+    }
+
+    .envelope-container.is-open {
+      cursor: default;
+      transform: translateY(clamp(44px, 7vh, 68px));
+    }
+
+    /* ظهر الظرف */
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background: linear-gradient(160deg, #8e0f27, #5e0819);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    /* ورقة الرسالة داخل الظرف - تخرج قليلاً من الداخل بحركة ناعمة */
+    .letter-paper {
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      bottom: 6%;
+      height: 92%;
+      padding: clamp(16px, 3vw, 24px) clamp(16px, 3vw, 24px) clamp(108px, 18vh, 138px);
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.8), transparent 60%),
+        linear-gradient(180deg, #fffaf1 0%, #f9ebd4 100%);
+      color: var(--parchment-ink);
+      border: 1px solid rgba(212, 165, 92, 0.55);
+      box-shadow: 0 12px 35px rgba(32, 8, 16, 0.35);
+      overflow-y: auto;
+      transform: translateY(8px) scale(0.96);
+      opacity: 0;
+      z-index: 3;
+      transition:
+        transform 1.45s var(--ease-cinema),
+        opacity 0.7s ease;
+    }
+
+    .envelope-container.is-open .letter-paper {
+      opacity: 1;
+      transform: translateY(clamp(-92px, -13.5vh, -122px)) scale(1);
+      z-index: 3;
+    }
+
+    .letter-text {
+      font-family: var(--font-handwriting);
+      font-size: clamp(1.12rem, 2.7vw, 1.46rem);
+      line-height: 1.85;
+      color: #4a1423;
+      white-space: pre-line;
+      text-align: right;
+    }
+
+    /* جيب الظرف الأمامي */
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: 14px;
+    }
+
+    .envelope-front::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #c71c3c 0%, #9b0e28 100%);
+      clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .envelope-front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.16));
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+    }
+
+    /* لسان الظرف العلوي */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      z-index: 5;
+      transform-origin: top center;
+      background: linear-gradient(180deg, #dc2547 0%, #a9102d 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      transition: transform 0.9s var(--ease-cinema), z-index 0.1s linear 0.4s;
+    }
+
+    .envelope-container.is-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* قلب الختم على الظرف الأحمر */
+    .envelope-heart-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -44%);
+      z-index: 6;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 30% 30%, #ff7a9e, #b81131);
+      border: 2px solid rgba(246, 211, 139, 0.8);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      transition: transform 0.55s ease, opacity 0.45s ease;
+    }
+
+    .envelope-container.is-open .envelope-heart-seal {
+      opacity: 0;
+      transform: translate(-50%, -44%) scale(0.5);
+      pointer-events: none;
+    }
+
+    .envelope-prompt {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 3vw, 1.7rem);
+      color: var(--rose-blush);
+      text-align: center;
+      transition: opacity 0.4s ease;
+    }
+
+    /* ==========================================================================
+       11. المشهد الثامن: احتفال عبدالرحيم وإيمان مع الكعكة والشموع والبالونات
+       ========================================================================== */
+    .scene-8 {
+      background:
+        radial-gradient(circle at 50% 32%, rgba(255, 143, 184, 0.2), transparent 55%),
+        linear-gradient(180deg, #1b0a21 0%, #341133 58%, #210920 100%);
+    }
+
+    .celebration-stage {
+      position: relative;
+      z-index: 5;
+      width: min(820px, 96vw);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .celebration-svg {
+      width: 100%;
+      max-width: 760px;
+      max-height: 68dvh;
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.45));
+    }
+
+    /* لهب الشموع المضيئة */
+    .candle-flame {
+      transform-origin: center bottom;
+      animation: flameFlicker 0.85s ease-in-out infinite alternate;
+    }
+
+    .candle-flame--delay {
+      animation-delay: 0.3s;
+    }
+
+    @keyframes flameFlicker {
+      0% { transform: scale(1) rotate(-3deg); opacity: 0.92; }
+      50% { transform: scale(1.08, 1.14) rotate(2deg); opacity: 1; }
+      100% { transform: scale(0.95, 1.05) rotate(-1deg); opacity: 0.9; }
+    }
+
+    /* بالونات تطفو بلطف */
+    .balloon-float-a {
+      animation: balloonFloat 4.2s ease-in-out infinite;
+    }
+    .balloon-float-b {
+      animation: balloonFloat 4.8s ease-in-out infinite reverse;
+    }
+
+    @keyframes balloonFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-12px) rotate(1.5deg); }
+    }
+
+    .celebration-caption {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 3.2vw, 1.9rem);
+      color: var(--gold-champagne);
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       12. المشهد التاسع (قبل النهاية): عبارة "أحبك كثيرًا ❤️" بتوهج وقلوب متحركة
+       ========================================================================== */
+    .scene-9 {
+      background:
+        radial-gradient(circle at center, rgba(225, 29, 72, 0.34) 0%, rgba(16, 4, 20, 0.9) 70%);
+    }
+
+    .love-finale-wrap {
+      position: relative;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 24px;
+    }
+
+    .love-glow-aura {
+      position: absolute;
+      width: clamp(260px, 60vw, 560px);
+      height: clamp(260px, 60vw, 560px);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 110, 158, 0.45) 0%, rgba(246, 211, 139, 0.2) 38%, transparent 72%);
+      filter: blur(18px);
+      pointer-events: none;
+      animation: auraPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes auraPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.72; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+
+    .love-finale-phrase {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 8.5vw, 5.6rem);
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--ivory-ink);
+      animation: loveTextGlow 2.2s ease-in-out infinite;
+    }
+
+    @keyframes loveTextGlow {
+      0%, 100% {
+        transform: scale(1);
+        text-shadow:
+          0 0 24px rgba(255, 120, 168, 0.85),
+          0 0 56px rgba(225, 29, 72, 0.65),
+          0 0 90px rgba(246, 211, 139, 0.4);
+      }
+      50% {
+        transform: scale(1.04);
+        text-shadow:
+          0 0 36px rgba(255, 164, 198, 1),
+          0 0 78px rgba(225, 29, 72, 0.9),
+          0 0 120px rgba(246, 211, 139, 0.65);
+      }
+    }
+
+    .love-orbit-heart {
+      position: absolute;
+      font-size: clamp(1.4rem, 3.6vw, 2.3rem);
+      pointer-events: none;
+      filter: drop-shadow(0 0 12px rgba(255, 110, 158, 0.8));
+      animation: orbitHeartFloat var(--odur, 3.2s) ease-in-out infinite;
+      animation-delay: var(--odelay, 0s);
+    }
+
+    @keyframes orbitHeartFloat {
+      0%, 100% { transform: translateY(0) scale(0.92) rotate(-6deg); opacity: 0.78; }
+      50% { transform: translateY(-16px) scale(1.18) rotate(8deg); opacity: 1; }
+    }
+
+    /* ==========================================================================
+       13. المشهد العاشر: الختام الرومانسي + زر شاهدي المفاجأة مرة أخرى
+       ========================================================================== */
+    .scene-10 {
+      background:
+        radial-gradient(circle at center, rgba(214, 51, 108, 0.25) 0%, rgba(12, 4, 16, 0.82) 72%);
+    }
+
+    .finale-card {
+      position: relative;
+      z-index: 60;
+      width: min(760px, 92vw);
+      padding: clamp(28px, 5vw, 54px);
+      border-radius: 30px;
+      background: rgba(18, 6, 22, 0.52);
+      border: 1px solid rgba(246, 211, 139, 0.36);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      text-align: center;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+    }
+
+    .finale-message {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 5.2vw, 3.35rem);
+      line-height: 1.65;
+      color: var(--ivory-ink);
+      text-shadow:
+        0 0 28px rgba(255, 143, 184, 0.55),
+        0 4px 18px rgba(0, 0, 0, 0.65);
+      margin-bottom: clamp(26px, 4.5vw, 40px);
+      white-space: pre-line;
+    }
+
+    .finale-name {
+      color: var(--gold-champagne);
+      display: inline-block;
+    }
+
+    /* ==========================================================================
+       13. جسيمات القلوب والورود والكونفيتي
+       ========================================================================== */
+    .floating-heart {
+      position: absolute;
+      bottom: -48px;
+      will-change: transform, opacity;
+      animation: riseHeart var(--hdur, 6s) linear forwards;
+    }
+
+    @keyframes riseHeart {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.65) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.92;
+      }
+      85% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(-115dvh) translateX(var(--hdrift, 35px)) scale(1.18) rotate(var(--hrot, 24deg));
+        opacity: 0;
+      }
+    }
+
+    .falling-rose {
+      position: absolute;
+      top: -54px;
+      will-change: transform, opacity;
+      animation: fallRose var(--rdur, 7.5s) linear forwards;
+    }
+
+    @keyframes fallRose {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.95;
+      }
+      85% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(115dvh) translateX(var(--rdrift, -45px)) rotate(var(--rrot, 260deg));
+        opacity: 0;
+      }
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -24px;
+      border-radius: 3px;
+      will-change: transform, opacity;
+      animation: fallConfetti var(--cdur, 4.8s) linear forwards;
+    }
+
+    @keyframes fallConfetti {
+      0% {
+        transform: translateY(0) translateX(0) rotateX(0deg) rotateY(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(112dvh) translateX(var(--cdrift, 40px)) rotateX(540deg) rotateY(360deg);
+        opacity: 0.15;
+      }
+    }
+
+    /* ==========================================================================
+       14. استجابة الشاشات الصغيرة (Mobile) وتفضيلات تقليل الحركة
+       ========================================================================== */
+    @media (max-width: 580px) {
+      .countdown-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .envelope-container.is-open {
+        transform: translateY(42px);
+      }
+
+      .envelope-container.is-open .letter-paper {
+        transform: translateY(-84px) scale(1);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.25s !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="cinema-stage" id="cinemaStage">
+    <!-- طبقة الألعاب النارية -->
+    <canvas id="fireworksCanvas" aria-hidden="true"></canvas>
+
+    <!-- طبقة الجسيمات المتحركة (قلوب، ورود، كونفيتي) -->
+    <div id="particlesLayer" aria-hidden="true"></div>
+
+    <!-- إطار سينمائي خفيف -->
+    <div class="cinema-vignette" aria-hidden="true"></div>
+
+    <!-- زر التحكم بالصوت والموسيقى -->
+    <button
+      type="button"
+      id="audioToggleBtn"
+      class="audio-control"
+      aria-label="تبديل الصوت"
+      aria-pressed="true"
+    >
+      <svg id="audioIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg id="audioIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+      <span id="audioLabel">تشغيل الصوت</span>
+    </button>
+
+    <!-- ======================================================================
+         المشهد الأول: شاشة سوداء ثانيتين + كتابة تدريجية + صوت هادئ
+         ====================================================================== -->
+    <section class="scene scene-1 is-active" id="scene1" aria-label="المشهد الأول">
+      <div class="intro-quote-wrap">
+        <p class="intro-quote">
+          <span id="typewriterText"></span><span class="typing-cursor" id="typingCursor" aria-hidden="true"></span>
+        </p>
+        <p class="tap-sound-hint" id="tapSoundHint">المسي الشاشة في أي مكان للاستمتاع بالموسيقى الهادئة</p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         المشهد الثاني: خلفية وردية + غيوم ونجوم + رسم Stick Figures
+         ====================================================================== -->
+    <section class="scene scene-2" id="scene2" aria-label="المشهد الثاني">
+      <div class="sky-layer" id="scene2Sky" aria-hidden="true">
+        <!-- غيوم لطيفة -->
+        <div class="cloud" style="width: 170px; height: 52px; top: 12%; left: 10%; --cdur: 36s;"></div>
+        <div class="cloud" style="width: 220px; height: 64px; top: 20%; right: 12%; --cdur: 42s; opacity: 0.78;"></div>
+        <div class="cloud" style="width: 140px; height: 42px; bottom: 16%; left: 18%; --cdur: 28s; opacity: 0.7;"></div>
+      </div>
+
+      <div class="stick-stage-card">
+        <!-- رسم SVG بأسلوب رسوم الأطفال لعبدالرحيم وإيمان مع قلب ينبض بينهما -->
+        <svg class="stick-svg-scene2" viewBox="0 0 520 320" role="img" aria-label="رسم لعبدالرحيم وإيمان وبينهما قلب ينبض">
+          <!-- ظل أرضي ناعم -->
+          <ellipse cx="145" cy="272" rx="48" ry="9" fill="rgba(125, 24, 65, 0.14)" />
+          <ellipse cx="375" cy="272" rx="48" ry="9" fill="rgba(125, 24, 65, 0.14)" />
+
+          <!-- الشخصية الأولى: عبدالرحيم (يرتدي قبعة عيد ميلاد) -->
+          <g id="abdelrahimFigure" stroke="#3b1224" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <!-- قبعة عيد الميلاد -->
+            <polygon points="145,24 120,76 170,76" fill="#ff4d7d" stroke="#3b1224" stroke-width="4" />
+            <line x1="131" y1="54" x2="159" y2="54" stroke="#ffd86b" stroke-width="4" />
+            <line x1="138" y1="39" x2="152" y2="39" stroke="#ffffff" stroke-width="3.5" />
+            <circle cx="145" cy="21" r="7" fill="#ffd86b" stroke="#3b1224" stroke-width="3" />
+
+            <!-- الرأس الدائري -->
+            <circle cx="145" cy="106" r="30" fill="#fff7f9" />
+            <!-- عينان بسيطتان -->
+            <circle cx="135" cy="101" r="3" fill="#3b1224" stroke="none" />
+            <circle cx="155" cy="101" r="3" fill="#3b1224" stroke="none" />
+            <!-- خدود لطيفة -->
+            <circle cx="127" cy="110" r="4.5" fill="#ff9eb9" stroke="none" opacity="0.65" />
+            <circle cx="163" cy="110" r="4.5" fill="#ff9eb9" stroke="none" opacity="0.65" />
+            <!-- ابتسامة -->
+            <path d="M 134 114 Q 145 125 156 114" stroke="#3b1224" stroke-width="3.6" />
+
+            <!-- الجسم والذراعان والساقان بخطوط -->
+            <line x1="145" y1="136" x2="145" y2="214" />
+            <!-- ذراع يمنى ويسرى -->
+            <path d="M 145 156 L 105 182" />
+            <path d="M 145 156 L 194 166" />
+            <!-- الساقان -->
+            <path d="M 145 214 L 122 266" />
+            <path d="M 145 214 L 168 266" />
+          </g>
+          <text x="145" y="302" text-anchor="middle" fill="#4b152b" font-size="22" font-weight="700" font-family="Amiri, Traditional Arabic, Tahoma, sans-serif">عبدالرحيم</text>
+
+          <!-- القلب النابض بينهما -->
+          <g class="beating-heart-group">
+            <path
+              d="M 260 170 C 260 170, 224 146, 224 123 C 224 108, 237 99, 250 105 C 256 108, 260 115, 260 115 C 260 115, 264 108, 270 105 C 283 99, 296 108, 296 123 C 296 146, 260 170, 260 170 Z"
+              fill="#e11d48"
+              stroke="#881337"
+              stroke-width="3.5"
+              stroke-linejoin="round"
+            />
+            <path d="M 237 116 C 240 111, 246 110, 250 113" fill="none" stroke="#ffd5e0" stroke-width="3" stroke-linecap="round" />
+          </g>
+
+          <!-- الشخصية الثانية: إيمان (بضفيرتين) -->
+          <g id="imanFigure" stroke="#3b1224" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <!-- الضفيرة اليسرى -->
+            <path d="M 346 98 C 328 104, 324 124, 326 146" stroke="#3b1224" stroke-width="6" />
+            <circle cx="332" cy="116" r="4" fill="#3b1224" stroke="none" />
+            <circle cx="327" cy="131" r="4" fill="#3b1224" stroke="none" />
+            <circle cx="325" cy="146" r="4.5" fill="#ff4d7d" stroke="#3b1224" stroke-width="2" />
+            <!-- فيونكة صغيرة للضفيرة اليسرى -->
+            <circle cx="344" cy="96" r="5" fill="#ff4d7d" stroke="#3b1224" stroke-width="2.5" />
+
+            <!-- الضفيرة اليمنى -->
+            <path d="M 404 98 C 422 104, 426 124, 424 146" stroke="#3b1224" stroke-width="6" />
+            <circle cx="418" cy="116" r="4" fill="#3b1224" stroke="none" />
+            <circle cx="423" cy="131" r="4" fill="#3b1224" stroke="none" />
+            <circle cx="425" cy="146" r="4.5" fill="#ff4d7d" stroke="#3b1224" stroke-width="2" />
+            <!-- فيونكة صغيرة للضفيرة اليمنى -->
+            <circle cx="406" cy="96" r="5" fill="#ff4d7d" stroke="#3b1224" stroke-width="2.5" />
+
+            <!-- الرأس الدائري -->
+            <circle cx="375" cy="106" r="30" fill="#fff7f9" />
+            <!-- غرة لطيفة -->
+            <path d="M 353 89 Q 375 97 397 89" stroke="#3b1224" stroke-width="3.5" />
+            <!-- عينان بسيطتان -->
+            <circle cx="365" cy="103" r="3" fill="#3b1224" stroke="none" />
+            <circle cx="385" cy="103" r="3" fill="#3b1224" stroke="none" />
+            <!-- خدود وردية -->
+            <circle cx="357" cy="112" r="4.5" fill="#ff9eb9" stroke="none" opacity="0.7" />
+            <circle cx="393" cy="112" r="4.5" fill="#ff9eb9" stroke="none" opacity="0.7" />
+            <!-- ابتسامة -->
+            <path d="M 364 115 Q 375 126 386 115" stroke="#3b1224" stroke-width="3.6" />
+
+            <!-- الجسم والذراعان والساقان بخطوط -->
+            <line x1="375" y1="136" x2="375" y2="214" />
+            <!-- ذراعان -->
+            <path d="M 375 156 L 326 166" />
+            <path d="M 375 156 L 415 182" />
+            <!-- الساقان -->
+            <path d="M 375 214 L 352 266" />
+            <path d="M 375 214 L 398 266" />
+          </g>
+          <text x="375" y="302" text-anchor="middle" fill="#4b152b" font-size="22" font-weight="700" font-family="Amiri, Traditional Arabic, Tahoma, sans-serif">إيمان</text>
+        </svg>
+
+        <p class="scene2-caption">قصة حب صغيرة... تنتظر لحظتها الخاصة</p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         المشهد الثالث: العد التنازلي حتى 22 ديسمبر 2026 الساعة 00:00:00
+         ====================================================================== -->
+    <section class="scene scene-3" id="scene3" aria-label="المشهد الثالث - العد التنازلي">
+      <div class="sky-layer" id="scene3Stars" aria-hidden="true"></div>
+
+      <div class="countdown-shell" id="countdownShell">
+        <p class="countdown-eyebrow">في انتظار اللحظة الأجمل</p>
+        <h1 class="countdown-title">العد التنازلي ليوم ميلادك يا إيمان</h1>
+        <p class="countdown-target-date">22 ديسمبر 2026 · الساعة 00:00:00</p>
+
+        <div class="countdown-grid" role="timer" aria-live="polite">
+          <div class="time-unit-box">
+            <span class="time-value" id="cdDays">00</span>
+            <span class="time-label">أيام</span>
+          </div>
+          <div class="time-unit-box">
+            <span class="time-value" id="cdHours">00</span>
+            <span class="time-label">ساعات</span>
+          </div>
+          <div class="time-unit-box">
+            <span class="time-value" id="cdMinutes">00</span>
+            <span class="time-label">دقائق</span>
+          </div>
+          <div class="time-unit-box">
+            <span class="time-value" id="cdSeconds">00</span>
+            <span class="time-label">ثوانٍ</span>
+          </div>
+        </div>
+
+        <p class="countdown-lock-note">تُفتح المفاجأة تلقائياً فور انتهاء العد التنازلي</p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         المشهد الرابع: ظهور عبارة "لقد حان وقت المفاجأة 🎉"
+         ====================================================================== -->
+    <section class="scene scene-4" id="scene4" aria-label="المشهد الرابع">
+      <h2 class="surprise-time-text" id="surpriseTimeText">لقد حان وقت المفاجأة 🎉</h2>
+    </section>
+
+    <!-- ======================================================================
+         المشهد الخامس: نافذة أنيقة تطلب كلمة المرور (20002004)
+         ====================================================================== -->
+    <section class="scene scene-5" id="scene5" aria-label="المشهد الخامس - كلمة المرور">
+      <div class="password-card" id="passwordCard">
+        <div class="password-heart-badge" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+        <h2 class="password-title">بوابة المفاجأة</h2>
+        <p class="password-subtitle">أدخلي كلمة المرور السرية لفتح هديتك يا إيمان</p>
+
+        <form class="password-form" id="passwordForm" autocomplete="off">
+          <div class="password-input-wrap">
+            <input
+              type="password"
+              id="passwordInput"
+              class="password-input"
+              inputmode="numeric"
+              maxlength="16"
+              placeholder="••••••••"
+              aria-label="كلمة المرور"
+              required
+            />
+            <button
+              type="button"
+              id="togglePassBtn"
+              class="toggle-pass-btn"
+              aria-label="إظهار أو إخفاء كلمة المرور"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+
+          <p class="password-error" id="passwordError" role="alert"></p>
+
+          <button type="submit" class="luxury-btn">فتح المفاجأة</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         المشهد السادس: صندوق هدية ثلاثي الأبعاد يهتز ويفتح بضوء ذهبي وموسيقى
+         ====================================================================== -->
+    <section class="scene scene-6" id="scene6" aria-label="المشهد السادس - صندوق الهدية">
+      <div class="gift-stage" id="giftStage">
+        <div class="golden-burst" aria-hidden="true"></div>
+        <div class="golden-rays" aria-hidden="true"></div>
+
+        <button
+          type="button"
+          class="gift-3d-wrapper"
+          id="giftBoxBtn"
+          aria-label="اضغطي لفتح صندوق الهدية"
+        >
+          <div class="gift-3d-box">
+            <!-- جسم الصندوق ثلاثي الأبعاد -->
+            <div class="gift-body">
+              <div class="gift-face gift-face--front"></div>
+              <div class="gift-face gift-face--back"></div>
+              <div class="gift-face gift-face--right"></div>
+              <div class="gift-face gift-face--left"></div>
+              <div class="gift-face gift-face--bottom"></div>
+              <div class="gift-inner-glow"></div>
+            </div>
+
+            <!-- غطاء الصندوق ثلاثي الأبعاد -->
+            <div class="gift-lid">
+              <div class="lid-face lid-face--front"></div>
+              <div class="lid-face lid-face--back"></div>
+              <div class="lid-face lid-face--right"></div>
+              <div class="lid-face lid-face--left"></div>
+              <div class="lid-face lid-face--top"></div>
+              <div class="gift-bow" aria-hidden="true">
+                <span class="bow-loop bow-loop--left"></span>
+                <span class="bow-loop bow-loop--right"></span>
+              </div>
+            </div>
+          </div>
+        </button>
+
+        <p class="gift-prompt" id="giftPrompt">اضغطي على صندوق الهدية لفتحه ✨</p>
+        <button type="button" class="luxury-btn is-hidden-action" id="toScene7Btn">
+          افتحي الرسالة 💌
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         المشهد السابع: ظرف أحمر عليه قلب تخرج منه الرسالة بخط اليد
+         ====================================================================== -->
+    <section class="scene scene-7" id="scene7" aria-label="المشهد السابع - رسالة الحب">
+      <div class="envelope-stage">
+        <div
+          class="envelope-container"
+          id="envelopeBtn"
+          role="button"
+          tabindex="0"
+          aria-label="اضغطي لفتح الظرف الأحمر"
+        >
+          <div class="envelope-back"></div>
+
+          <!-- ورقة الرسالة -->
+          <article class="letter-paper" id="letterPaper" aria-live="polite">
+            <p class="letter-text" id="handwrittenLetter"></p>
+          </article>
+
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+
+          <!-- ختم القلب على الظرف الأحمر -->
+          <div class="envelope-heart-seal" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff7f9">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+        </div>
+
+        <p class="envelope-prompt" id="envelopePrompt">اضغطي على الظرف لقراءة رسالتي لكِ ❤️</p>
+        <button type="button" class="luxury-btn is-hidden-action" id="toScene8Btn">
+          متابعة الاحتفال 🎂
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         المشهد الثامن: احتفال عبدالرحيم وإيمان معاً (كعكة، شموع، بالونات، هدايا)
+         ====================================================================== -->
+    <section class="scene scene-8" id="scene8" aria-label="المشهد الثامن - الاحتفال">
+      <div class="celebration-stage">
+        <svg class="celebration-svg" viewBox="0 0 700 410" role="img" aria-label="عبدالرحيم وإيمان يحتفلان بعيد الميلاد مع كعكة وشموع وبالونات وهدايا">
+          <!-- بالونات عائمة يسار ويمين -->
+          <g class="balloon-float-a">
+            <line x1="88" y1="158" x2="104" y2="285" stroke="rgba(255,230,240,0.55)" stroke-width="2" />
+            <ellipse cx="88" cy="116" rx="28" ry="36" fill="#ff4d7d" stroke="#ffd8e6" stroke-width="2" />
+            <ellipse cx="78" cy="102" rx="6" ry="11" fill="rgba(255,255,255,0.45)" transform="rotate(-20 78 102)" />
+
+            <line x1="138" y1="128" x2="122" y2="275" stroke="rgba(255,230,240,0.55)" stroke-width="2" />
+            <ellipse cx="138" cy="86" rx="26" ry="34" fill="#f6d38b" stroke="#fff6db" stroke-width="2" />
+            <ellipse cx="129" cy="74" rx="5" ry="10" fill="rgba(255,255,255,0.5)" transform="rotate(-18 129 74)" />
+          </g>
+
+          <g class="balloon-float-b">
+            <line x1="612" y1="156" x2="594" y2="285" stroke="rgba(255,230,240,0.55)" stroke-width="2" />
+            <ellipse cx="612" cy="114" rx="28" ry="36" fill="#e879f9" stroke="#fae8ff" stroke-width="2" />
+            <ellipse cx="602" cy="100" rx="6" ry="11" fill="rgba(255,255,255,0.45)" transform="rotate(-20 602 100)" />
+
+            <line x1="560" y1="126" x2="578" y2="278" stroke="rgba(255,230,240,0.55)" stroke-width="2" />
+            <ellipse cx="560" cy="84" rx="26" ry="34" fill="#fb7185" stroke="#ffe4e6" stroke-width="2" />
+            <ellipse cx="550" cy="72" rx="5" ry="10" fill="rgba(255,255,255,0.45)" transform="rotate(-18 550 72)" />
+          </g>
+
+          <!-- أرضية الاحتفال -->
+          <ellipse cx="350" cy="368" rx="300" ry="18" fill="rgba(0,0,0,0.28)" />
+
+          <!-- هدايا على اليسار -->
+          <g>
+            <rect x="64" y="305" width="58" height="52" rx="6" fill="#d81b48" stroke="#ffd6e7" stroke-width="2" />
+            <rect x="88" y="305" width="10" height="52" fill="#f6d38b" />
+            <rect x="64" y="326" width="58" height="10" fill="#f6d38b" />
+            <path d="M 93 305 C 80 291, 74 303, 93 305 C 112 303, 106 291, 93 305 Z" fill="#f6d38b" />
+
+            <rect x="114" y="324" width="44" height="36" rx="5" fill="#9333ea" stroke="#f3e8ff" stroke-width="2" />
+            <rect x="132" y="324" width="8" height="36" fill="#ffd6e7" />
+            <rect x="114" y="338" width="44" height="8" fill="#ffd6e7" />
+          </g>
+
+          <!-- هدايا على اليمين -->
+          <g>
+            <rect x="576" y="304" width="60" height="54" rx="6" fill="#be123c" stroke="#ffe4e6" stroke-width="2" />
+            <rect x="601" y="304" width="10" height="54" fill="#f6d38b" />
+            <rect x="576" y="326" width="60" height="10" fill="#f6d38b" />
+            <path d="M 606 304 C 593 290, 587 302, 606 304 C 625 302, 619 290, 606 304 Z" fill="#f6d38b" />
+
+            <rect x="542" y="326" width="42" height="34" rx="5" fill="#ec4899" stroke="#fce7f3" stroke-width="2" />
+            <rect x="559" y="326" width="8" height="34" fill="#fff7d6" />
+          </g>
+
+          <!-- عبدالرحيم يحتفل (يسار الكعكة) -->
+          <g stroke="#fff5f8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <!-- قبعة عيد الميلاد -->
+            <polygon points="205,108 183,154 227,154" fill="#ff4d7d" stroke="#fff5f8" stroke-width="3.5" />
+            <line x1="193" y1="135" x2="217" y2="135" stroke="#f6d38b" stroke-width="3.5" />
+            <circle cx="205" cy="105" r="6" fill="#f6d38b" stroke="#fff5f8" stroke-width="2.5" />
+            <!-- الرأس -->
+            <circle cx="205" cy="180" r="27" fill="#fff5f8" stroke="#3b1224" stroke-width="3.5" />
+            <circle cx="196" cy="176" r="2.8" fill="#3b1224" stroke="none" />
+            <circle cx="214" cy="176" r="2.8" fill="#3b1224" stroke="none" />
+            <path d="M 195 188 Q 205 198 215 188" stroke="#3b1224" stroke-width="3" />
+            <!-- الجسم وذراعان مرفوعتان بالاحتفال -->
+            <line x1="205" y1="207" x2="205" y2="282" />
+            <path d="M 205 228 L 166 196" />
+            <path d="M 205 228 L 246 212" />
+            <!-- الساقان -->
+            <path d="M 205 282 L 184 348" />
+            <path d="M 205 282 L 226 348" />
+          </g>
+          <text x="205" y="385" text-anchor="middle" fill="#ffd6e7" font-size="21" font-weight="700" font-family="Amiri, Traditional Arabic, Tahoma, sans-serif">عبدالرحيم</text>
+
+          <!-- إيمان تحتفل (يمين الكعكة) -->
+          <g stroke="#fff5f8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <!-- الضفيرتان -->
+            <path d="M 468 174 C 451 180, 449 199, 451 218" stroke="#3b1224" stroke-width="6" />
+            <circle cx="468" cy="172" r="4.5" fill="#ff4d7d" stroke="#fff5f8" stroke-width="2" />
+            <path d="M 522 174 C 539 180, 541 199, 539 218" stroke="#3b1224" stroke-width="6" />
+            <circle cx="522" cy="172" r="4.5" fill="#ff4d7d" stroke="#fff5f8" stroke-width="2" />
+
+            <!-- تاج صغير لملكة عيد الميلاد -->
+            <polygon points="481,150 487,136 495,146 503,136 509,150" fill="#f6d38b" stroke="#fff5f8" stroke-width="2.5" />
+
+            <!-- الرأس -->
+            <circle cx="495" cy="180" r="27" fill="#fff5f8" stroke="#3b1224" stroke-width="3.5" />
+            <circle cx="486" cy="176" r="2.8" fill="#3b1224" stroke="none" />
+            <circle cx="504" cy="176" r="2.8" fill="#3b1224" stroke="none" />
+            <circle cx="479" cy="185" r="4" fill="#ff9eb9" stroke="none" />
+            <circle cx="511" cy="185" r="4" fill="#ff9eb9" stroke="none" />
+            <path d="M 485 188 Q 495 198 505 188" stroke="#3b1224" stroke-width="3" />
+            <!-- الجسم وذراعان مرفوعتان بالاحتفال -->
+            <line x1="495" y1="207" x2="495" y2="282" />
+            <path d="M 495 228 L 454 212" />
+            <path d="M 495 228 L 534 196" />
+            <!-- الساقان -->
+            <path d="M 495 282 L 474 348" />
+            <path d="M 495 282 L 516 348" />
+          </g>
+          <text x="495" y="385" text-anchor="middle" fill="#ffd6e7" font-size="21" font-weight="700" font-family="Amiri, Traditional Arabic, Tahoma, sans-serif">إيمان</text>
+
+          <!-- كعكة عيد ميلاد كبيرة في المنتصف -->
+          <g id="birthdayCake">
+            <!-- طبق الكعكة الذهبي -->
+            <ellipse cx="350" cy="356" rx="108" ry="14" fill="#f6d38b" stroke="#b7791f" stroke-width="2" />
+            <!-- الطبقة السفلية -->
+            <rect x="262" y="294" width="176" height="60" rx="14" fill="#fb7185" stroke="#fff1f2" stroke-width="2.5" />
+            <path d="M 262 310 Q 280 326 298 310 Q 316 326 334 310 Q 352 326 370 310 Q 388 326 406 310 Q 424 326 438 310 L 438 294 L 262 294 Z" fill="#fff7f9" />
+            <!-- الطبقة الوسطى -->
+            <rect x="284" y="244" width="132" height="52" rx="12" fill="#f43f5e" stroke="#fff1f2" stroke-width="2.5" />
+            <path d="M 284 259 Q 301 273 318 259 Q 335 273 352 259 Q 369 273 386 259 Q 403 273 416 259 L 416 244 L 284 244 Z" fill="#fff0f5" />
+            <!-- الطبقة العليا -->
+            <rect x="308" y="202" width="84" height="44" rx="10" fill="#be123c" stroke="#ffe4e6" stroke-width="2.5" />
+            <path d="M 308 216 Q 322 228 336 216 Q 350 228 364 216 Q 378 228 392 216 L 392 202 L 308 202 Z" fill="#fff5f8" />
+            <!-- قلب صغير يزين الكعكة -->
+            <path d="M 350 338 C 350 338, 336 328, 336 320 C 336 314, 342 311, 347 314 C 349 315, 350 318, 350 318 C 350 318, 351 315, 353 314 C 358 311, 364 314, 364 320 C 364 328, 350 338, 350 338 Z" fill="#f6d38b" />
+
+            <!-- الشموع المضيئة -->
+            <g>
+              <!-- شمعة 1 -->
+              <rect x="323" y="172" width="8" height="30" rx="3" fill="#ffd6e7" stroke="#f43f5e" stroke-width="1.5" />
+              <line x1="327" y1="167" x2="327" y2="172" stroke="#3b1224" stroke-width="2" />
+              <circle cx="327" cy="158" r="14" fill="rgba(255, 221, 107, 0.25)" />
+              <path class="candle-flame" d="M 327 146 C 333 155, 332 166, 327 166 C 322 166, 321 155, 327 146 Z" fill="#ffdd57" />
+
+              <!-- شمعة 2 (الوسط) -->
+              <rect x="346" y="166" width="8" height="36" rx="3" fill="#f6d38b" stroke="#b45309" stroke-width="1.5" />
+              <line x1="350" y1="161" x2="350" y2="166" stroke="#3b1224" stroke-width="2" />
+              <circle cx="350" cy="151" r="16" fill="rgba(255, 221, 107, 0.3)" />
+              <path class="candle-flame candle-flame--delay" d="M 350 138 C 357 148, 356 160, 350 160 C 344 160, 343 148, 350 138 Z" fill="#ffec80" />
+
+              <!-- شمعة 3 -->
+              <rect x="369" y="172" width="8" height="30" rx="3" fill="#ffd6e7" stroke="#f43f5e" stroke-width="1.5" />
+              <line x1="373" y1="167" x2="373" y2="172" stroke="#3b1224" stroke-width="2" />
+              <circle cx="373" cy="158" r="14" fill="rgba(255, 221, 107, 0.25)" />
+              <path class="candle-flame" d="M 373 146 C 379 155, 378 166, 373 166 C 368 166, 367 155, 373 146 Z" fill="#ffdd57" />
+            </g>
+          </g>
+        </svg>
+
+        <p class="celebration-caption">فرحتنا معاً لا تكتمل إلا بابتسامتك ✨</p>
+        <button type="button" class="luxury-btn" id="toScene9Btn">اللحظة الختامية ❤️</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         المشهد التاسع (قبل النهاية مباشرة): عبارة "أحبك كثيرًا ❤️" بتوهج وقلوب متحركة
+         ====================================================================== -->
+    <section class="scene scene-9" id="scene9" aria-label="المشهد التاسع - أحبك كثيراً">
+      <div class="love-finale-wrap">
+        <div class="love-glow-aura" aria-hidden="true"></div>
+        <span class="love-orbit-heart" style="top:-26px; left:-18px; --odur:2.8s; --odelay:0s;" aria-hidden="true">❤️</span>
+        <span class="love-orbit-heart" style="top:-32px; right:-20px; --odur:3.4s; --odelay:0.4s;" aria-hidden="true">💖</span>
+        <span class="love-orbit-heart" style="bottom:-24px; left:14%; --odur:3.1s; --odelay:0.8s;" aria-hidden="true">💕</span>
+        <span class="love-orbit-heart" style="bottom:-28px; right:12%; --odur:2.9s; --odelay:0.2s;" aria-hidden="true">💗</span>
+        <span class="love-orbit-heart" style="top:38%; left:-36px; --odur:3.6s; --odelay:0.6s;" aria-hidden="true">💓</span>
+        <h2 class="love-finale-phrase">أحبك كثيرًا ❤️</h2>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         المشهد العاشر: العبارة الختامية الكبيرة + زر "شاهدي المفاجأة مرة أخرى"
+         ====================================================================== -->
+    <section class="scene scene-10" id="scene10" aria-label="المشهد العاشر - الختام">
+      <div class="finale-card">
+        <h2 class="finale-message"><span class="finale-name">إيمان ❤️</span>
+كل عام وأنت أجمل هدية في حياتي.
+أحبك إلى الأبد.</h2>
+        <button type="button" class="luxury-btn" id="replayBtn">
+          شاهدي المفاجأة مرة أخرى
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ======================================================================
+         1. الثوابت والنصوص ومراجع العناصر
+         ====================================================================== */
+      const TARGET_DATE = new Date(2026, 11, 22, 0, 0, 0, 0); // 22 ديسمبر 2026 الساعة 00:00:00
+      const CORRECT_PASSWORD = "20002004";
+      const INTRO_TEXT = "هناك شخص يريد أن يقول لك شيئاً... ❤️";
+      const LETTER_TEXT =
+        "عيد ميلاد سعيد يا أجمل امرأة في العالم ❤️\n" +
+        "إيمان،\n" +
+        "أتمنى لك السعادة والصحة والنجاح.\n" +
+        "أنا دائماً معك وبجانبك إلى الأبد.\n" +
+        "أتمنى أن تبقى ابتسامتك جميلة دائماً.\n" +
+        "كل عام وأنت بخير.\n" +
+        "أحبك كثيراً ❤️";
+
+      const scenes = {
+        1: document.getElementById("scene1"),
+        2: document.getElementById("scene2"),
+        3: document.getElementById("scene3"),
+        4: document.getElementById("scene4"),
+        5: document.getElementById("scene5"),
+        6: document.getElementById("scene6"),
+        7: document.getElementById("scene7"),
+        8: document.getElementById("scene8"),
+        9: document.getElementById("scene9"),
+        10: document.getElementById("scene10")
+      };
+
+      const typewriterTextEl = document.getElementById("typewriterText");
+      const typingCursorEl = document.getElementById("typingCursor");
+      const tapSoundHintEl = document.getElementById("tapSoundHint");
+
+      const countdownShellEl = document.getElementById("countdownShell");
+      const cdDaysEl = document.getElementById("cdDays");
+      const cdHoursEl = document.getElementById("cdHours");
+      const cdMinutesEl = document.getElementById("cdMinutes");
+      const cdSecondsEl = document.getElementById("cdSeconds");
+
+      const passwordCardEl = document.getElementById("passwordCard");
+      const passwordFormEl = document.getElementById("passwordForm");
+      const passwordInputEl = document.getElementById("passwordInput");
+      const togglePassBtn = document.getElementById("togglePassBtn");
+      const passwordErrorEl = document.getElementById("passwordError");
+
+      const giftStageEl = document.getElementById("giftStage");
+      const giftBoxBtn = document.getElementById("giftBoxBtn");
+      const giftPromptEl = document.getElementById("giftPrompt");
+      const toScene7Btn = document.getElementById("toScene7Btn");
+
+      const envelopeBtn = document.getElementById("envelopeBtn");
+      const envelopePromptEl = document.getElementById("envelopePrompt");
+      const handwrittenLetterEl = document.getElementById("handwrittenLetter");
+      const letterPaperEl = document.getElementById("letterPaper");
+      const toScene8Btn = document.getElementById("toScene8Btn");
+
+      const toScene9Btn = document.getElementById("toScene9Btn");
+      const replayBtn = document.getElementById("replayBtn");
+
+      const audioToggleBtn = document.getElementById("audioToggleBtn");
+      const audioIconOn = document.getElementById("audioIconOn");
+      const audioIconOff = document.getElementById("audioIconOff");
+      const audioLabelEl = document.getElementById("audioLabel");
+
+      const fireworksCanvas = document.getElementById("fireworksCanvas");
+      const fwCtx = fireworksCanvas.getContext("2d");
+      const particlesLayer = document.getElementById("particlesLayer");
+
+      /* ======================================================================
+         2. إدارة حالة الفيلم والمؤقتات
+         ====================================================================== */
+      let currentScene = 1;
+      let isReplaying = false;
+      let countdownCompleted = false;
+      let countdownInterval = null;
+      let activeTimeouts = [];
+      let giftOpened = false;
+      let envelopeOpened = false;
+      let celebrationRunning = false;
+      let particleTimer = null;
+
+      function scheduleTimeout(fn, delay) {
+        const id = window.setTimeout(fn, delay);
+        activeTimeouts.push(id);
+        return id;
+      }
+
+      function clearAllTimeouts() {
+        while (activeTimeouts.length) {
+          clearTimeout(activeTimeouts.pop());
+        }
+      }
+
+      /* التبديل السينمائي بين المشاهد */
+      function goToScene(targetNumber) {
+        if (currentScene === targetNumber) return;
+
+        // حارس الأمان: لا يمكن تجاوز المشهد الثالث قبل انتهاء العد التنازلي أبداً
+        if (targetNumber > 3 && !isCountdownFinished()) {
+          targetNumber = 3;
+        }
+
+        const prevScene = scenes[currentScene];
+        const nextScene = scenes[targetNumber];
+        if (!nextScene) return;
+
+        if (prevScene) {
+          prevScene.classList.remove("is-active");
+          prevScene.classList.add("is-exiting");
+          scheduleTimeout(() => {
+            prevScene.classList.remove("is-exiting");
+          }, 1200);
+        }
+
+        nextScene.classList.remove("is-exiting");
+        nextScene.classList.add("is-active");
+        currentScene = targetNumber;
+
+        onSceneEntered(targetNumber);
+      }
+
+      function isCountdownFinished() {
+        return Date.now() >= TARGET_DATE.getTime();
+      }
+
+      /* ======================================================================
+         3. محرك الصوت والموسيقى المدمج (Web Audio API بدون ملفات خارجية)
+         ====================================================================== */
+      const SoundEngine = (function () {
+        let ctx = null;
+        let masterGain = null;
+        let isMuted = false;
+        let mode = "none"; // "ambient" | "birthday" | "none"
+        let ambientTimer = null;
+        let birthdayTimer = null;
+        let stepIndex = 0;
+
+        function ensureContext() {
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            ctx = new AudioCtx();
+            masterGain = ctx.createGain();
+            masterGain.gain.value = isMuted ? 0 : 0.72;
+            masterGain.connect(ctx.destination);
+          }
+          if (ctx.state === "suspended") {
+            ctx.resume().catch(() => {});
+          }
+          return ctx;
+        }
+
+        function updateAudioUI() {
+          if (!ctx || ctx.state === "suspended") {
+            audioIconOn.style.display = isMuted ? "none" : "block";
+            audioIconOff.style.display = isMuted ? "block" : "none";
+            audioLabelEl.textContent = isMuted ? "الصوت مكتوم" : "تشغيل الصوت";
+            return;
+          }
+          audioIconOn.style.display = isMuted ? "none" : "block";
+          audioIconOff.style.display = isMuted ? "block" : "none";
+          audioLabelEl.textContent = isMuted ? "الصوت مكتوم" : "الصوت يعمل";
+        }
+
+        function playTone(freq, duration, volume, type, delaySec) {
+          const audio = ensureContext();
+          if (!audio || audio.state !== "running" || isMuted) return;
+
+          const startTime = audio.currentTime + (delaySec || 0);
+          const osc = audio.createOscillator();
+          const gain = audio.createGain();
+
+          osc.type = type || "sine";
+          osc.frequency.setValueAtTime(freq, startTime);
+
+          gain.gain.setValueAtTime(0.0001, startTime);
+          gain.gain.linearRampToValueAtTime(volume, startTime + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+          osc.connect(gain);
+          gain.connect(masterGain);
+
+          osc.start(startTime);
+          osc.stop(startTime + duration + 0.04);
+        }
+
+        /* نغمة هادئة عند كتابة كل حرف في المشهد الأول */
+        function playSoftTypeTick() {
+          const notes = [523.25, 587.33, 659.25, 783.99];
+          const freq = notes[Math.floor(Math.random() * notes.length)];
+          playTone(freq, 0.18, 0.045, "sine", 0);
+        }
+
+        /* صوت سحري عند فتح الصندوق أو الظرف */
+        function playSparkleChime() {
+          const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51];
+          notes.forEach((f, idx) => {
+            playTone(f, 0.75, 0.11, "triangle", idx * 0.08);
+          });
+        }
+
+        /* صوت لطيف عند كلمة مرور خاطئة */
+        function playGentleError() {
+          playTone(260, 0.22, 0.08, "sine", 0);
+          playTone(220, 0.28, 0.08, "sine", 0.14);
+        }
+
+        /* موسيقى خلفية رومانسية هادئة (المشهد 1 - 5) */
+        function startAmbient() {
+          if (mode === "ambient") return;
+          stopAllLoops();
+          mode = "ambient";
+
+          const chords = [
+            [261.63, 329.63, 392.0, 493.88], // Cmaj7
+            [220.0, 261.63, 329.63, 392.0],  // Am7
+            [174.61, 220.0, 261.63, 329.63], // Fmaj7
+            [196.0, 246.94, 293.66, 392.0]   // G6
+          ];
+          let chordIdx = 0;
+
+          const playChord = () => {
+            if (mode !== "ambient") return;
+            const chord = chords[chordIdx % chords.length];
+            chord.forEach((freq, i) => {
+              playTone(freq, 2.8, 0.032, "sine", i * 0.22);
+            });
+            chordIdx++;
+          };
+
+          playChord();
+          ambientTimer = window.setInterval(playChord, 3000);
+        }
+
+        /* لحن عيد الميلاد السعيد Happy Birthday كامل مع نغمة دافئة */
+        function startHappyBirthday() {
+          if (mode === "birthday") return;
+          stopAllLoops();
+          mode = "birthday";
+          stepIndex = 0;
+
+          // النوتات بنظام [التردد، المدة بالثواني، نوتة الباس المرافقة]
+          const melody = [
+            [261.63, 0.36, 130.81], [261.63, 0.24, null], [293.66, 0.56, 130.81], [261.63, 0.56, 196.00], [349.23, 0.56, 174.61], [329.63, 1.05, 130.81],
+            [261.63, 0.36, 130.81], [261.63, 0.24, null], [293.66, 0.56, 196.00], [261.63, 0.56, 146.83], [392.00, 0.56, 196.00], [349.23, 1.05, 174.61],
+            [261.63, 0.36, 174.61], [261.63, 0.24, null], [523.25, 0.56, 174.61], [440.00, 0.56, 220.00], [349.23, 0.56, 174.61], [329.63, 0.56, 130.81], [293.66, 0.95, 146.83],
+            [466.16, 0.36, 116.54], [466.16, 0.24, null], [440.00, 0.56, 174.61], [349.23, 0.56, 174.61], [392.00, 0.56, 196.00], [349.23, 1.25, 174.61]
+          ];
+
+          function scheduleNextNote() {
+            if (mode !== "birthday") return;
+            const [freq, dur, bass] = melody[stepIndex];
+            // اللحن الرئيسي (صوت ناعم مضيء)
+            playTone(freq, dur * 1.15, 0.14, "triangle", 0);
+            playTone(freq * 2, dur * 0.8, 0.035, "sine", 0);
+            // مرافقة دافئة
+            if (bass) {
+              playTone(bass, dur * 1.4, 0.065, "sine", 0);
+            }
+            stepIndex = (stepIndex + 1) % melody.length;
+            const gapMs = (dur + (stepIndex === 0 ? 0.65 : 0.05)) * 1000;
+            birthdayTimer = window.setTimeout(scheduleNextNote, gapMs);
+          }
+
+          scheduleNextNote();
+        }
+
+        function stopAllLoops() {
+          if (ambientTimer) {
+            clearInterval(ambientTimer);
+            ambientTimer = null;
+          }
+          if (birthdayTimer) {
+            clearTimeout(birthdayTimer);
+            birthdayTimer = null;
+          }
+        }
+
+        function unlockAndResume() {
+          const audio = ensureContext();
+          if (!audio) return;
+          audio.resume().then(() => {
+            updateAudioUI();
+            if (currentScene >= 6 && (giftOpened || currentScene > 6)) {
+              startHappyBirthday();
+            } else if (mode === "none") {
+              startAmbient();
+            }
+          }).catch(() => {});
+        }
+
+        function toggleMute() {
+          ensureContext();
+          isMuted = !isMuted;
+          if (masterGain && ctx) {
+            masterGain.gain.setTargetAtTime(isMuted ? 0 : 0.72, ctx.currentTime, 0.05);
+          }
+          if (!isMuted && ctx && ctx.state === "suspended") {
+            ctx.resume().then(updateAudioUI).catch(() => {});
+          }
+          updateAudioUI();
+        }
+
+        return {
+          unlockAndResume,
+          toggleMute,
+          playSoftTypeTick,
+          playSparkleChime,
+          playGentleError,
+          startAmbient,
+          startHappyBirthday,
+          updateAudioUI
+        };
+      })();
+
+      audioToggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        SoundEngine.toggleMute();
+      });
+
+      /* تفعيل الصوت عند أول تفاعل للمستخدم مع الصفحة */
+      function handleFirstGesture() {
+        SoundEngine.unlockAndResume();
+        if (tapSoundHintEl) tapSoundHintEl.classList.remove("is-shown");
+      }
+      document.addEventListener("pointerdown", handleFirstGesture, { passive: true });
+      document.addEventListener("keydown", handleFirstGesture, { passive: true });
+
+      /* ======================================================================
+         4. بناء نجوم الخلفية في المشهد الثاني والمشهد الثالث
+         ====================================================================== */
+      function populateStars(containerId, count, color) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        for (let i = 0; i < count; i++) {
+          const star = document.createElement("span");
+          star.className = "twinkle-star";
+          const size = 6 + Math.random() * 12;
+          star.style.width = size + "px";
+          star.style.height = size + "px";
+          star.style.top = (4 + Math.random() * 78) + "%";
+          star.style.left = (3 + Math.random() * 94) + "%";
+          star.style.background = color;
+          star.style.setProperty("--dur", (2.2 + Math.random() * 3.2).toFixed(2) + "s");
+          star.style.setProperty("--delay", (Math.random() * 3).toFixed(2) + "s");
+          container.appendChild(star);
+        }
+      }
+
+      populateStars("scene2Sky", 22, "#fffdf2");
+      populateStars("scene3Stars", 34, "#f6d38b");
+
+      /* ======================================================================
+         5. محرك الألعاب النارية (HTML5 Canvas) + القلوب والورود والكونفيتي
+         ====================================================================== */
+      const FireworksEngine = (function () {
+        let rockets = [];
+        let sparks = [];
+        let animId = null;
+        let running = false;
+        let lastBurstTime = 0;
+
+        const palette = [
+          "#ff4d7d",
+          "#f6d38b",
+          "#ff9eb9",
+          "#fb7185",
+          "#e879f9",
+          "#fde047",
+          "#38bdf8",
+          "#ffffff"
+        ];
+
+        function resize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          fireworksCanvas.width = window.innerWidth * dpr;
+          fireworksCanvas.height = window.innerHeight * dpr;
+          fwCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        window.addEventListener("resize", resize);
+        resize();
+
+        function launchRocket(x) {
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          const startX = typeof x === "number" ? x : w * (0.15 + Math.random() * 0.7);
+          const targetY = h * (0.14 + Math.random() * 0.34);
+          rockets.push({
+            x: startX,
+            y: h + 10,
+            vx: (Math.random() - 0.5) * 2.2,
+            vy: -(9.5 + Math.random() * 3.8),
+            targetY,
+            color: palette[Math.floor(Math.random() * palette.length)]
+          });
+        }
+
+        function explode(x, y, baseColor) {
+          const count = 48 + Math.floor(Math.random() * 26);
+          const isHeartBurst = Math.random() < 0.32;
+
+          for (let i = 0; i < count; i++) {
+            let vx, vy;
+            if (isHeartBurst) {
+              const t = (Math.PI * 2 * i) / count;
+              const hx = 16 * Math.pow(Math.sin(t), 3);
+              const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+              const scale = 0.24 + Math.random() * 0.06;
+              vx = hx * scale;
+              vy = hy * scale;
+            } else {
+              const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.18;
+              const speed = 1.8 + Math.random() * 4.8;
+              vx = Math.cos(angle) * speed;
+              vy = Math.sin(angle) * speed;
+            }
+
+            sparks.push({
+              x,
+              y,
+              vx,
+              vy,
+              alpha: 1,
+              decay: 0.012 + Math.random() * 0.012,
+              radius: 1.8 + Math.random() * 2.2,
+              color: Math.random() < 0.7 ? baseColor : palette[Math.floor(Math.random() * palette.length)]
+            });
+          }
+        }
+
+        function frame(now) {
+          if (!running) return;
+          fwCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+          if (now - lastBurstTime > 650) {
+            launchRocket();
+            if (Math.random() < 0.45) {
+              launchRocket();
+            }
+            lastBurstTime = now;
+          }
+
+          for (let i = rockets.length - 1; i >= 0; i--) {
+            const r = rockets[i];
+            r.x += r.vx;
+            r.y += r.vy;
+            r.vy += 0.11;
+
+            fwCtx.beginPath();
+            fwCtx.arc(r.x, r.y, 2.8, 0, Math.PI * 2);
+            fwCtx.fillStyle = r.color;
+            fwCtx.fill();
+
+            if (r.y <= r.targetY || r.vy >= -0.8) {
+              explode(r.x, r.y, r.color);
+              rockets.splice(i, 1);
+            }
+          }
+
+          for (let i = sparks.length - 1; i >= 0; i--) {
+            const s = sparks[i];
+            s.vx *= 0.982;
+            s.vy *= 0.982;
+            s.vy += 0.055;
+            s.x += s.vx;
+            s.y += s.vy;
+            s.alpha -= s.decay;
+
+            if (s.alpha <= 0.02) {
+              sparks.splice(i, 1);
+              continue;
+            }
+
+            fwCtx.save();
+            fwCtx.globalAlpha = s.alpha;
+            fwCtx.beginPath();
+            fwCtx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+            fwCtx.fillStyle = s.color;
+            fwCtx.shadowBlur = 10;
+            fwCtx.shadowColor = s.color;
+            fwCtx.fill();
+            fwCtx.restore();
+          }
+
+          animId = requestAnimationFrame(frame);
+        }
+
+        function start() {
+          if (running) return;
+          running = true;
+          lastBurstTime = 0;
+          launchRocket(window.innerWidth * 0.3);
+          launchRocket(window.innerWidth * 0.7);
+          animId = requestAnimationFrame(frame);
+        }
+
+        function burstNow() {
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          explode(w * 0.5, h * 0.34, "#f6d38b");
+          scheduleTimeout(() => explode(w * 0.28, h * 0.28, "#ff4d7d"), 200);
+          scheduleTimeout(() => explode(w * 0.72, h * 0.28, "#e879f9"), 380);
+        }
+
+        function stop() {
+          running = false;
+          if (animId) {
+            cancelAnimationFrame(animId);
+            animId = null;
+          }
+          rockets = [];
+          sparks = [];
+          fwCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        }
+
+        return { start, burstNow, stop };
+      })();
+
+      /* إنشاء القلوب المتصاعدة والورود المتساقطة والكونفيتي */
+      function spawnHeart() {
+        const el = document.createElement("span");
+        el.className = "floating-heart";
+        const hearts = ["❤️", "💖", "💗", "💕", "💓"];
+        el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        el.style.left = (4 + Math.random() * 92) + "%";
+        el.style.fontSize = (18 + Math.random() * 24) + "px";
+        el.style.setProperty("--hdur", (4.8 + Math.random() * 3.4).toFixed(2) + "s");
+        el.style.setProperty("--hdrift", ((Math.random() - 0.5) * 90).toFixed(0) + "px");
+        el.style.setProperty("--hrot", ((Math.random() - 0.5) * 44).toFixed(0) + "deg");
+        particlesLayer.appendChild(el);
+        el.addEventListener("animationend", () => el.remove(), { once: true });
+      }
+
+      function spawnRose() {
+        const el = document.createElement("span");
+        el.className = "falling-rose";
+        const roses = ["🌹", "🌷", "🌸", "🌺"];
+        el.textContent = roses[Math.floor(Math.random() * roses.length)];
+        el.style.left = (2 + Math.random() * 94) + "%";
+        el.style.fontSize = (20 + Math.random() * 20) + "px";
+        el.style.setProperty("--rdur", (5.5 + Math.random() * 4).toFixed(2) + "s");
+        el.style.setProperty("--rdrift", ((Math.random() - 0.5) * 110).toFixed(0) + "px");
+        el.style.setProperty("--rrot", (180 + Math.random() * 260).toFixed(0) + "deg");
+        particlesLayer.appendChild(el);
+        el.addEventListener("animationend", () => el.remove(), { once: true });
+      }
+
+      function spawnConfettiBurst(amount) {
+        const colors = ["#ff4d7d", "#f6d38b", "#ffd6e7", "#a855f7", "#38bdf8", "#fb7185", "#ffffff"];
+        for (let i = 0; i < amount; i++) {
+          const piece = document.createElement("span");
+          piece.className = "confetti-piece";
+          piece.style.left = (Math.random() * 100) + "%";
+          piece.style.width = (6 + Math.random() * 7) + "px";
+          piece.style.height = (10 + Math.random() * 10) + "px";
+          piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+          piece.style.setProperty("--cdur", (3.2 + Math.random() * 3.2).toFixed(2) + "s");
+          piece.style.setProperty("--cdrift", ((Math.random() - 0.5) * 130).toFixed(0) + "px");
+          piece.style.animationDelay = (Math.random() * 0.9).toFixed(2) + "s";
+          particlesLayer.appendChild(piece);
+          piece.addEventListener("animationend", () => piece.remove(), { once: true });
+        }
+      }
+
+      function startContinuousCelebration() {
+        FireworksEngine.start();
+        if (celebrationRunning) return;
+        celebrationRunning = true;
+
+        // موجة بداية غنية
+        for (let i = 0; i < 10; i++) {
+          scheduleTimeout(spawnHeart, i * 110);
+          scheduleTimeout(spawnRose, i * 150);
+        }
+        spawnConfettiBurst(42);
+
+        particleTimer = window.setInterval(() => {
+          spawnHeart();
+          if (Math.random() < 0.85) spawnRose();
+          if (currentScene === 6 || currentScene === 8) {
+            if (Math.random() < 0.45) spawnConfettiBurst(6);
+          }
+        }, 360);
+      }
+
+      function stopAllCelebration() {
+        celebrationRunning = false;
+        if (particleTimer) {
+          clearInterval(particleTimer);
+          particleTimer = null;
+        }
+        FireworksEngine.stop();
+        particlesLayer.innerHTML = "";
+      }
+
+      /* ======================================================================
+         6. منطق كل مشهد (من المشهد 1 إلى المشهد 9)
+         ====================================================================== */
+      function startScene1() {
+        currentScene = 1;
+        Object.keys(scenes).forEach((k) => {
+          scenes[k].classList.remove("is-active", "is-exiting");
+        });
+        scenes[1].classList.add("is-active");
+
+        typewriterTextEl.textContent = "";
+        typingCursorEl.classList.remove("is-done");
+        tapSoundHintEl.classList.remove("is-shown");
+
+        SoundEngine.unlockAndResume();
+        SoundEngine.startAmbient();
+
+        // إظهار تلميح لطيف في حال كان الصوت مقيداً من المتصفح
+        scheduleTimeout(() => {
+          if (currentScene === 1) {
+            tapSoundHintEl.classList.add("is-shown");
+          }
+        }, 1200);
+
+        // شاشة سوداء لمدة ثانيتين (2000ms) ثم بدء الكتابة التدريجية
+        scheduleTimeout(() => {
+          let index = 0;
+          const chars = Array.from(INTRO_TEXT);
+
+          function typeNextChar() {
+            if (currentScene !== 1) return;
+            if (index < chars.length) {
+              typewriterTextEl.textContent += chars[index];
+              if (chars[index] !== " ") {
+                SoundEngine.playSoftTypeTick();
+              }
+              index++;
+              scheduleTimeout(typeNextChar, 88);
+            } else {
+              typingCursorEl.classList.add("is-done");
+              scheduleTimeout(() => {
+                goToScene(2);
+              }, 1600);
+            }
+          }
+
+          typeNextChar();
+        }, 2000);
+      }
+
+      function onSceneEntered(sceneNum) {
+        if (sceneNum === 2) {
+          // الانتقال من المشهد الثاني إلى المشهد الثالث (أو الرابع إذا انتهى العد عند إعادة المشاهدة)
+          scheduleTimeout(() => {
+            if (isReplaying && isCountdownFinished()) {
+              goToScene(4);
+            } else {
+              goToScene(3);
+            }
+          }, 5200);
+        }
+
+        if (sceneNum === 3) {
+          startCountdownMonitor();
+        }
+
+        if (sceneNum === 4) {
+          scheduleTimeout(() => {
+            goToScene(5);
+          }, 3000);
+        }
+
+        if (sceneNum === 5) {
+          passwordInputEl.value = "";
+          passwordErrorEl.textContent = "";
+          passwordErrorEl.classList.remove("is-visible");
+          scheduleTimeout(() => {
+            passwordInputEl.focus({ preventScroll: true });
+          }, 500);
+        }
+
+        if (sceneNum === 6) {
+          resetGiftBoxState();
+        }
+
+        if (sceneNum === 7) {
+          resetEnvelopeState();
+        }
+
+        if (sceneNum === 8) {
+          startContinuousCelebration();
+          spawnConfettiBurst(36);
+        }
+
+        if (sceneNum === 9) {
+          startContinuousCelebration();
+          SoundEngine.startHappyBirthday();
+          for (let i = 0; i < 16; i++) {
+            scheduleTimeout(spawnHeart, i * 150);
+          }
+          scheduleTimeout(() => {
+            goToScene(10);
+          }, 3800);
+        }
+
+        if (sceneNum === 10) {
+          startContinuousCelebration();
+          SoundEngine.startHappyBirthday();
+        }
+      }
+
+      /* منطق المشهد الثالث: العد التنازلي الصارم حتى 22 ديسمبر 2026 00:00:00 */
+      function pad2(num) {
+        return String(num).padStart(2, "0");
+      }
+
+      function updateCountdownDisplay() {
+        const now = Date.now();
+        const diff = TARGET_DATE.getTime() - now;
+
+        if (diff <= 0) {
+          cdDaysEl.textContent = "00";
+          cdHoursEl.textContent = "00";
+          cdMinutesEl.textContent = "00";
+          cdSecondsEl.textContent = "00";
+          return true;
+        }
+
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        cdDaysEl.textContent = pad2(days);
+        cdHoursEl.textContent = pad2(hours);
+        cdMinutesEl.textContent = pad2(minutes);
+        cdSecondsEl.textContent = pad2(seconds);
+        return false;
+      }
+
+      function startCountdownMonitor() {
+        if (countdownInterval) {
+          clearInterval(countdownInterval);
+          countdownInterval = null;
+        }
+        countdownCompleted = false;
+        countdownShellEl.classList.remove("is-fading-out");
+
+        const finished = updateCountdownDisplay();
+        if (finished) {
+          triggerCountdownComplete();
+          return;
+        }
+
+        countdownInterval = window.setInterval(() => {
+          if (updateCountdownDisplay()) {
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+            triggerCountdownComplete();
+          }
+        }, 1000);
+      }
+
+      function triggerCountdownComplete() {
+        if (countdownCompleted) return;
+        countdownCompleted = true;
+        // تأثير Fade لاختفاء العداد ثم الانتقال إلى المشهد الرابع
+        countdownShellEl.classList.add("is-fading-out");
+        scheduleTimeout(() => {
+          goToScene(4);
+        }, 950);
+      }
+
+      function normalizeDigits(str) {
+        return str
+          .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+          .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06F0));
+      }
+
+      /* منطق المشهد الخامس: التحقق من كلمة المرور 20002004 */
+      togglePassBtn.addEventListener("click", () => {
+        const isPass = passwordInputEl.type === "password";
+        passwordInputEl.type = isPass ? "text" : "password";
+        passwordInputEl.focus();
+      });
+
+      passwordFormEl.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!isCountdownFinished()) {
+          goToScene(3);
+          return;
+        }
+
+        const entered = normalizeDigits(passwordInputEl.value.trim());
+        if (entered === CORRECT_PASSWORD) {
+          passwordErrorEl.classList.remove("is-visible");
+          SoundEngine.playSparkleChime();
+          scheduleTimeout(() => {
+            goToScene(6);
+          }, 350);
+        } else {
+          SoundEngine.playGentleError();
+          passwordErrorEl.textContent = "كلمة المرور غير صحيحة يا جميلتي... حاولي مرة أخرى 💕";
+          passwordErrorEl.classList.add("is-visible");
+          passwordCardEl.classList.remove("is-shaking");
+          void passwordCardEl.offsetWidth; // إعادة تفعيل الأنيميشن
+          passwordCardEl.classList.add("is-shaking");
+          passwordInputEl.select();
+        }
+      });
+
+      /* منطق المشهد السادس: صندوق الهدية ثلاثي الأبعاد */
+      function resetGiftBoxState() {
+        giftOpened = false;
+        giftStageEl.classList.remove("is-opened");
+        giftPromptEl.style.opacity = "1";
+        giftPromptEl.textContent = "اضغطي على صندوق الهدية لفتحه ✨";
+        toScene7Btn.classList.remove("is-visible-action");
+        toScene7Btn.classList.add("is-hidden-action");
+      }
+
+      function openGiftBox() {
+        if (giftOpened) return;
+        giftOpened = true;
+
+        giftStageEl.classList.add("is-opened");
+        giftPromptEl.textContent = "كل عام وأنتِ بألف خير يا إيمان 🎉❤️";
+
+        SoundEngine.unlockAndResume();
+        SoundEngine.playSparkleChime();
+        SoundEngine.startHappyBirthday();
+
+        FireworksEngine.burstNow();
+        startContinuousCelebration();
+        spawnConfettiBurst(70);
+
+        scheduleTimeout(() => {
+          toScene7Btn.classList.remove("is-hidden-action");
+          toScene7Btn.classList.add("is-visible-action");
+        }, 2800);
+      }
+
+      giftBoxBtn.addEventListener("click", openGiftBox);
+      toScene7Btn.addEventListener("click", () => goToScene(7));
+
+      /* منطق المشهد السابع: الظرف الأحمر والرسالة المكتوبة بخط اليد */
+      function resetEnvelopeState() {
+        envelopeOpened = false;
+        envelopeBtn.classList.remove("is-open");
+        envelopePromptEl.style.opacity = "1";
+        handwrittenLetterEl.textContent = "";
+        toScene8Btn.classList.remove("is-visible-action");
+        toScene8Btn.classList.add("is-hidden-action");
+      }
+
+      function openEnvelope() {
+        if (envelopeOpened) return;
+        envelopeOpened = true;
+
+        envelopeBtn.classList.add("is-open");
+        envelopePromptEl.style.opacity = "0";
+        SoundEngine.playSparkleChime();
+
+        // كتابة نص الرسالة تدريجياً بعد خروج الورقة من الظرف
+        scheduleTimeout(() => {
+          const chars = Array.from(LETTER_TEXT);
+          let idx = 0;
+
+          function writeNextChar() {
+            if (currentScene !== 7) return;
+            if (idx < chars.length) {
+              handwrittenLetterEl.textContent += chars[idx];
+              letterPaperEl.scrollTop = letterPaperEl.scrollHeight;
+              idx++;
+              const delay = chars[idx - 1] === "\n" ? 260 : 48;
+              scheduleTimeout(writeNextChar, delay);
+            } else {
+              scheduleTimeout(() => {
+                toScene8Btn.classList.remove("is-hidden-action");
+                toScene8Btn.classList.add("is-visible-action");
+              }, 700);
+            }
+          }
+
+          writeNextChar();
+        }, 950);
+      }
+
+      envelopeBtn.addEventListener("click", openEnvelope);
+      envelopeBtn.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openEnvelope();
+        }
+      });
+
+      toScene8Btn.addEventListener("click", () => goToScene(8));
+      toScene9Btn.addEventListener("click", () => goToScene(9));
+
+      /* منطق المشهد الأخير: إعادة مشاهدة المفاجأة من البداية */
+      replayBtn.addEventListener("click", () => {
+        clearAllTimeouts();
+        if (countdownInterval) {
+          clearInterval(countdownInterval);
+          countdownInterval = null;
+        }
+        stopAllCelebration();
+        isReplaying = true;
+        countdownCompleted = false;
+        giftOpened = false;
+        envelopeOpened = false;
+        startScene1();
+      });
+
+      /* ======================================================================
+         7. تشغيل الفيلم التفاعلي فور تحميل الصفحة
+         ====================================================================== */
+      SoundEngine.updateAudioUI();
+      startScene1();
+    })();
+  </script>
+</body>
+</html>
